@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class ConnectionFactory {
     private static final String URL = "jdbc:mysql://localhost:3306/db_hospital";
     private static final String USER = "root";
-    private static final String PASS = "";
+    private static final String PASS = "123";
 
     public static Connection getConnection(){
         try {
