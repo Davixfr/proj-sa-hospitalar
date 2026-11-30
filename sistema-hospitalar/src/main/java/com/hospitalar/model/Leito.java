@@ -1,5 +1,63 @@
 package com.hospitalar.model;
 
 public class Leito {
+    private Integer id;
+    private String numeroQuarto;
+    private String tipo;
+    private boolean ocupado;
 
+    public Leito() {
+    }
+
+    public Leito(String numeroQuarto, String tipo) {
+        this.numeroQuarto = numeroQuarto;
+        this.tipo = tipo;
+        this.ocupado = false;
+    }
+
+    public Leito(String numeroQuarto, String tipo, boolean ocupado) {
+        this.numeroQuarto = numeroQuarto;
+        this.tipo = tipo;
+        this.ocupado = ocupado;
+    }
+
+    public Leito(Integer id, String numeroQuarto, String tipo) {
+        this.id = id;
+        this.numeroQuarto = numeroQuarto;
+        this.tipo = tipo;
+    }
+
+    public Leito(Integer id, String numeroQuarto, String tipo, boolean ocupado) {
+        this.id = id;
+        this.numeroQuarto = numeroQuarto;
+        this.tipo = tipo;
+        this.ocupado = ocupado;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getNumeroQuarto() {
+        return numeroQuarto;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public boolean isOcupado() {
+        return ocupado;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+
+    @Override
+    public String toString() {
+    return id + " - " + numeroQuarto + " - " + tipo + " - " + ocupado;
+    }
+    
 }
