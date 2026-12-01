@@ -6,7 +6,13 @@ public class Leito {
     private String tipo;
     private boolean ocupado;
 
+
     public Leito() {
+    }
+
+    public Leito(Integer id, boolean ocupado) {
+        this.id = id;
+        this.ocupado = ocupado;
     }
 
     public Leito(String numeroQuarto, String tipo) {
@@ -46,6 +52,10 @@ public class Leito {
         return tipo;
     }
 
+    public void setOcupado(boolean ocupado) {
+        this.ocupado = ocupado;
+    }
+
     public boolean isOcupado() {
         return ocupado;
     }
@@ -59,5 +69,6 @@ public class Leito {
     public String toString() {
     return id + " - " + numeroQuarto + " - " + tipo + " - " + ocupado;
     }
+
     
 }

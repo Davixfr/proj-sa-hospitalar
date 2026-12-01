@@ -41,6 +41,7 @@ public class InternacaoController {
             return;
         }
 
+
         Internacao i = new Internacao(idPaciente, idMedico, idLeito, LocalDate.now());
         internacaoDAO.salvar(i);
         
@@ -54,8 +55,8 @@ public class InternacaoController {
         return internacaoDAO.buscarPorId(id);
     }
 
-    public boolean atualizarInternacao(int idPaciente, int idMedico, int idLeito) throws SQLException{
-        Internacao i = new Internacao(idPaciente, idMedico, idLeito);
+    public boolean atualizarInternacao(int id, int idPaciente, int idMedico, int idLeito) throws SQLException{
+        Internacao i = new Internacao(id, idPaciente, idMedico, idLeito);
 
         return internacaoDAO.atualizarRegistro(i);
     }

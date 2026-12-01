@@ -27,6 +27,13 @@ public class Internacao {
         this.dataAlta = null;
     }
 
+    public Internacao(Integer id, Integer id_paciente, Integer id_medico, Integer id_leito) {
+        this.id = id;
+        this.id_paciente = id_paciente;
+        this.id_medico = id_medico;
+        this.id_leito = id_leito;
+    }
+
     public Internacao(Integer id, Integer id_paciente, Integer id_medico, Integer id_leito, LocalDate dataEntrada) {
         this.id = id;
         this.id_paciente = id_paciente;

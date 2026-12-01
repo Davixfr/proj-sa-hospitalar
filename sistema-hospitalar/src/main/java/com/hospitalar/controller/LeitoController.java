@@ -36,6 +36,12 @@ public class LeitoController {
         return leitoDAO.atualizarRegistro(l);
     }
 
+    public boolean ocuparLeito(int id, boolean ocupado) throws SQLException{
+        Leito l = new Leito(id, ocupado);
+
+        return leitoDAO.atualizarRegistroOcupado(l);
+    }
+
     public boolean deletarLeito(int id) throws SQLException{
         return leitoDAO.excluir(id);
     }

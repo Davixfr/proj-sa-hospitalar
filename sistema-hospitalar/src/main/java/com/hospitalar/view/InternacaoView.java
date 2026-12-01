@@ -15,10 +15,16 @@ import com.hospitalar.model.Paciente;
 public class InternacaoView {
 
     private final InternacaoController internacaoController;
+    private final LeitoController leitoController;
+    private final MedicoController medicoController;
+    private final PacienteController pacienteController;
     private final Scanner scanner;
 
     public InternacaoView() {
         internacaoController = new InternacaoController();
+        leitoController = new LeitoController();
+        medicoController = new MedicoController();
+        pacienteController = new PacienteController();
         scanner = new Scanner(System.in);
     }
 
@@ -73,6 +79,13 @@ public class InternacaoView {
         System.out.print("ID Leito: ");
         int idLeito = Integer.parseInt(scanner.nextLine());
 
+        if (leitoController.buscarLeito(idLeito).isOcupado()) {
+            System.out.println("Leito já ocupado");
+            return;
+        }
+
+        leitoController.ocuparLeito(idLeito, true);
+
         internacaoController.cadastrarInternacao(idPaciente, idMedico, idLeito);
         System.out.println("Internação cadastrado com sucesso!");
     }
@@ -123,6 +136,12 @@ public class InternacaoView {
             idPaciente = internacaoExistente.getId_paciente();
         } else {
             idPaciente = Integer.parseInt(entradaPaciente);
+            
+            Paciente novoPaciente = pacienteController.buscarPaciente(idPaciente);
+            if (novoPaciente == null) {
+                System.out.println("Paciente não encontrado com o ID informado.");
+                return;
+            }
         }
 
         System.out.print("Novo ID do medico (" + internacaoExistente.getId_medico() + "): ");
@@ -131,7 +150,13 @@ public class InternacaoView {
         if (entradaMedico.isBlank()) {
             idMedico = internacaoExistente.getId_medico();
         } else {
-            idMedico = Integer.parseInt(entradaPaciente);
+            idMedico = Integer.parseInt(entradaMedico);
+
+            Medico novoMedico = medicoController.buscarMedico(idMedico);
+            if (novoMedico == null) {
+                System.out.println("Médico não encontrado com o ID informado.");
+                return;
+            }
         }
 
         System.out.print("Novo ID do leito (" + internacaoExistente.getId_leito() + "): ");
@@ -140,10 +165,22 @@ public class InternacaoView {
         if (entradaLeito.isBlank()) {
             idLeito = internacaoExistente.getId_leito();
         } else {
-            idLeito = Integer.parseInt(entradaPaciente);
+            leitoController.ocuparLeito(internacaoExistente.getId_leito(), false);
+            idLeito = Integer.parseInt(entradaLeito);
+
+            Leito novoLeito = leitoController.buscarLeito(idLeito);
+            if (novoLeito == null) {
+                System.out.println("Leito não encontrado com o ID informado.");
+                return;
+            }if (novoLeito.isOcupado()) {
+                System.out.println("Leito já ocupado");
+                return;
+            }
         }
 
-        boolean sucesso = internacaoController.atualizarInternacao(idPaciente, idMedico, idLeito);
+        leitoController.ocuparLeito(idLeito, true);
+
+        boolean sucesso = internacaoController.atualizarInternacao(id, idPaciente, idMedico, idLeito);
         if (sucesso) {
             System.out.println("✓ Internação atualizada com sucesso!");
         } else {
@@ -157,9 +194,12 @@ public class InternacaoView {
         System.out.print("Informe o ID da Internação a excluir: ");
         int id = Integer.parseInt(scanner.nextLine());
 
+        int idLeito = internacaoController.buscarInternacao(id).getId_leito();
+
         boolean sucesso = internacaoController.deletarInternacao(id);
         if (sucesso) {
             System.out.println("✓ Internação excluída com sucesso!");
+            leitoController.ocuparLeito(idLeito, false);
         } else {
             System.out.println("Internação não encontrada ou erro ao excluir.");
         }	    

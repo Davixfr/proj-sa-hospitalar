@@ -88,6 +88,19 @@ public class LeitoDAO {
 
     }
 
+    public boolean atualizarRegistroOcupado(Leito leito) throws SQLException{
+        String sql = "UPDATE leito set ocupado = ? where id_leito = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setBoolean(1,leito.isOcupado());
+                stmt.setInt(2,leito.getId());
+
+                return stmt.executeUpdate() > 0;
+        }
+
+    }
+
     // D - CRUD (Delete)
     public boolean excluir(int id) throws SQLException{
         String sql = "DELETE FROM leito where id_leito = ?";
