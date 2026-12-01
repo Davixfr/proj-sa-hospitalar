@@ -1,5 +1,6 @@
 package com.hospitalar;
 
+import com.hospitalar.view.InternacaoView;
 import com.hospitalar.view.LeitoView;
 import com.hospitalar.view.MedicoView;
 import com.hospitalar.view.PacienteView;
@@ -10,6 +11,7 @@ public class Main {
         PacienteView viewPaciente = new PacienteView();
         MedicoView viewMedico = new MedicoView();
         LeitoView viewLeito = new LeitoView();
-        viewLeito.exibirMenu();
+        InternacaoView viewInternacao = new InternacaoView();
+        viewInternacao.exibirMenu();
     }
 }
