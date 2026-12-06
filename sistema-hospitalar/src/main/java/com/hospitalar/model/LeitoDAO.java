@@ -52,6 +52,25 @@ public class LeitoDAO {
         return leitos;
     }
 
+    public List<Leito> listarDisponiveis() throws SQLException {
+        List<Leito> leitos = new ArrayList<>();
+        String sql = "SELECT * FROM leito WHERE ocupado = FALSE";
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()){
+                while (rs.next()) {
+                    Leito l = new Leito(
+                        rs.getInt("id_leito"),
+                        rs.getString("numero_quarto"),
+                        rs.getString("tipo"),
+                        rs.getBoolean("ocupado")
+                    );
+                    leitos.add(l);
+                }
+            }
+        return leitos;
+    }
+
     // R - CRUD (Restore com base no id)
     public Leito buscarPorId(int id) throws SQLException{
         String sql = "Select * from leito where id_leito = ?";
@@ -59,6 +78,26 @@ public class LeitoDAO {
         try(Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)){
                 stmt.setInt(1, id);
+                try(ResultSet rs = stmt.executeQuery()){
+                    if (rs.next()) {
+                        return new Leito(
+                            rs.getInt("id_leito"),
+                            rs.getString("numero_quarto"),
+                            rs.getString("tipo"),
+                            rs.getBoolean("ocupado")
+                        );
+                        }
+                    }
+                }
+            return null;
+        }
+
+    public Leito buscarPorNumero(String numeroQuarto) throws SQLException{
+        String sql = "Select * from leito where numero_quarto = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setString(1, numeroQuarto);
                 try(ResultSet rs = stmt.executeQuery()){
                     if (rs.next()) {
                         return new Leito(

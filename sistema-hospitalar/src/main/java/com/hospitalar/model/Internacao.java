@@ -13,6 +13,12 @@ public class Internacao {
     public Internacao() {
     }
 
+    public Internacao(Integer id, LocalDate dataAlta) {
+        this.id = id;
+        this.dataAlta = dataAlta;
+    }
+
+
     public Internacao(Integer id_paciente, Integer id_medico, Integer id_leito) {
         this.id_paciente = id_paciente;
         this.id_medico = id_medico;
@@ -85,10 +91,5 @@ public class Internacao {
         this.id = id;
     }
 
-
-    @Override
-    public String toString() {
-    return id + " - " + id_paciente + " - " + id_medico + " - " + id_leito + " - " + dataEntrada + " - " + dataAlta;
-    }
     
 }

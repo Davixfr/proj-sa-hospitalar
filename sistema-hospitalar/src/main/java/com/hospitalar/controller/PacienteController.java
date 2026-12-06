@@ -1,7 +1,7 @@
 package com.hospitalar.controller;
 
-import java.rmi.server.RemoteStub;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -17,18 +17,23 @@ public class PacienteController {
     }
 
     public void cadastrarPaciente(String nome, String cpf, LocalDate dataNascimento) throws SQLException{
+        if (pacienteDAO.buscarPorCPF(cpf) != null) {
+            throw new IllegalArgumentException("Já existe um paciente com o CPF " + cpf + ".");
+        }
 
         Paciente p = new Paciente(nome, cpf, dataNascimento);
-
         pacienteDAO.salvar(p);
-        
     }
 
     public List<Paciente> listarPacientes() throws SQLException{
         return pacienteDAO.listarTodos();
     }
 
-    public Paciente buscarPaciente(int id) throws SQLException{
+    public Paciente buscarPaciente(String cpf) throws SQLException{
+        return pacienteDAO.buscarPorCPF(cpf);
+    }
+
+    public Paciente buscarPacientePorId(int id) throws SQLException{
         return pacienteDAO.buscarPorId(id);
     }
 
@@ -38,7 +43,11 @@ public class PacienteController {
         return pacienteDAO.atualizarRegistro(p);
     }
 
-    public boolean deletarPaciente(int id) throws SQLException{
-        return pacienteDAO.excluir(id);
+    public boolean deletarPaciente(String cpf) throws SQLException{
+        try {
+            return pacienteDAO.excluir(cpf);
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new IllegalArgumentException("Não é possível excluir o paciente pois ele possui internações registradas.");
+        }
     }
 }

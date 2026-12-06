@@ -36,6 +36,15 @@ public class Paciente {
         return cpf;
     }
 
+    public String getCpfMascarado() {
+        if (cpf == null) return "";
+        String digitos = cpf.replaceAll("\\D", "");
+        if (digitos.length() != 11) {
+            return "***";
+        }
+        return "***." + digitos.substring(3, 6) + "." + digitos.substring(6, 9) + "-**";
+    }
+
     public LocalDate getDataNascimento() {
         return dataNascimento;
     }
@@ -46,7 +55,7 @@ public class Paciente {
     
     @Override
     public String toString() {
-    return id + " - " + nome + " - " + dataNascimento;
+    return getCpfMascarado() + " - " + nome + " - " + dataNascimento;
     }
 
 }

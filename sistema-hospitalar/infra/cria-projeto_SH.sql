@@ -36,7 +36,7 @@ CREATE TABLE paciente (
 -- -----------------------------------------------------
 CREATE TABLE leito (
     id_leito      INT AUTO_INCREMENT PRIMARY KEY,
-    numero_quarto VARCHAR(10) NOT NULL,
+    numero_quarto VARCHAR(10) NOT NULL UNIQUE,
     tipo          VARCHAR(30) NOT NULL,
     ocupado       BOOLEAN     NOT NULL DEFAULT FALSE
 );

@@ -67,7 +67,7 @@ public class Leito {
 
     @Override
     public String toString() {
-    return id + " - " + numeroQuarto + " - " + tipo + " - " + ocupado;
+    return numeroQuarto + " - " + tipo + " - " + (ocupado ? "Ocupado" : "Livre");
     }
 
     

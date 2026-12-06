@@ -78,6 +78,51 @@ public class InternacaoDAO  {
             return null;
         }
 
+    public List<Internacao> listarPorPaciente(int idPaciente) throws SQLException {
+        List<Internacao> internacoes = new ArrayList<>();
+        String sql = "Select * from internacao where id_paciente = ? order by data_entrada";
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setInt(1, idPaciente);
+                try(ResultSet rs = stmt.executeQuery()){
+                    while (rs.next()) {
+                        Internacao i = new Internacao(
+                            rs.getInt("id_internacao"),
+                            rs.getInt("id_paciente"),
+                            rs.getInt("id_medico"),
+                            rs.getInt("id_leito"),
+                            rs.getDate("data_entrada").toLocalDate(),
+                            rs.getDate("data_alta") != null ? rs.getDate("data_alta").toLocalDate() : null
+                        );
+                        internacoes.add(i);
+                    }
+                }
+            }
+        return internacoes;
+    }
+
+    public Internacao buscarAtivaPorPaciente(int idPaciente) throws SQLException{
+        String sql = "Select * from internacao where id_paciente = ? and data_alta is null";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setInt(1, idPaciente);
+                try(ResultSet rs = stmt.executeQuery()){
+                    if (rs.next()) {
+                        return new Internacao(
+                            rs.getInt("id_internacao"),
+                            rs.getInt("id_paciente"),
+                            rs.getInt("id_medico"),
+                            rs.getInt("id_leito"),
+                            rs.getDate("data_entrada").toLocalDate(),
+                            rs.getDate("data_alta") != null ? rs.getDate("data_alta").toLocalDate() : null
+                        );
+                        }
+                    }
+                }
+            return null;
+        }
+
     // U - CRUD (Update)
     public boolean atualizarRegistro(Internacao internacao) throws SQLException{
         String sql = "UPDATE internacao set id_paciente = ?, id_medico = ?, id_leito = ? where id_internacao = ?";
@@ -88,6 +133,20 @@ public class InternacaoDAO  {
                 stmt.setInt(2,internacao.getId_medico());
                 stmt.setInt(3,internacao.getId_leito());
                 stmt.setInt(4,internacao.getId());
+
+                return stmt.executeUpdate() > 0;
+        }
+
+    }
+
+    // U - CRUD (Update) - Alta
+    public boolean atualizarRegistroAlta(Internacao internacao) throws SQLException{
+        String sql = "UPDATE internacao set data_alta = ? where id_internacao = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setDate(1,java.sql.Date.valueOf(internacao.getDataAlta()));
+                stmt.setInt(2,internacao.getId());
 
                 return stmt.executeUpdate() > 0;
         }

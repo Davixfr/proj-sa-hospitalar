@@ -44,6 +44,6 @@ public class Medico {
       
     @Override
     public String toString() {
-    return id + " - " + nome + " - " + crm + " - " + especialidade;
+    return crm + " - " + nome + " - " + especialidade;
     }
 }

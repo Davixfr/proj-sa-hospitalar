@@ -73,6 +73,26 @@ public class MedicoDAO {
             return null;
         }
 
+    public Medico buscarPorCrm(String crm) throws SQLException{
+        String sql = "Select * from medico where crm = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setString(1, crm);
+                try(ResultSet rs = stmt.executeQuery()){
+                    if (rs.next()) {
+                        return new Medico(
+                            rs.getInt("id_medico"),
+                            rs.getString("nome"),
+                            rs.getString("crm"),
+                            rs.getString("especialidade")
+                        );
+                        }
+                    }
+                }
+            return null;
+        }
+
     // U - CRUD (Update)
     public boolean atualizarRegistro(Medico medico) throws SQLException{
         String sql = "UPDATE medico set nome = ?, crm = ?, especialidade = ? where id_medico = ?";
@@ -90,11 +110,11 @@ public class MedicoDAO {
     }
 
     // D - CRUD (Delete)
-    public boolean excluir(int id) throws SQLException{
-        String sql = "DELETE FROM medico where id_medico = ?";
+    public boolean excluir(String crm) throws SQLException{
+        String sql = "DELETE FROM medico where crm = ?";
         try(Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)){
-                stmt.setInt(1, id);
+                stmt.setString(1, crm);
                 return stmt.executeUpdate()> 0;
         } 
     }      

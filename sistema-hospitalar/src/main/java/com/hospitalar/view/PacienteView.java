@@ -61,7 +61,7 @@ public class PacienteView {
         String nome = scanner.nextLine();
 
         System.out.print("CPF: ");
-        String cpf = scanner.nextLine();
+        String cpf = scanner.nextLine().trim();
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate data;
@@ -93,13 +93,13 @@ public class PacienteView {
 
     public void buscarPaciente() throws Exception{
         System.out.println("\n--- Busca de Paciente ---");
-        System.out.print("Informe o ID do Paciente a buscar: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Informe o CPF do Paciente a buscar: ");
+        String cpf = scanner.nextLine().trim();
 
-        Paciente paciente = pacienteController.buscarPaciente(id);
+        Paciente paciente = pacienteController.buscarPaciente(cpf);
 
         if (paciente == null) {
-            System.out.println("Paciente não encontrado com o ID informado.");
+            System.out.println("Paciente não encontrado com o CPF informado.");
             return;
         }
 
@@ -109,20 +109,21 @@ public class PacienteView {
     public void atualizar() throws Exception{
 
         System.out.println("\n--- Atualizar Paciente ---");
-        System.out.print("Informe o ID do paciente a atualizar: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Informe o CPF do paciente a atualizar: ");
+        String cpfPaciente = scanner.nextLine().trim();
 
-        Paciente pacienteExistente = pacienteController.buscarPaciente(id);
+        Paciente pacienteExistente = pacienteController.buscarPaciente(cpfPaciente);
         if (pacienteExistente == null) {
-            System.out.println("Paciente não encontrado com o ID informado.");
+            System.out.println("Paciente não encontrado com o CPF informado.");
             return;
         }
+        
 
         System.out.print("Novo Nome (" + pacienteExistente.getNome() + "): ");
         String nome = scanner.nextLine();
         if (nome.isBlank()) nome = pacienteExistente.getNome();
 
-        System.out.print("Novo CPF (" + pacienteExistente.getCpf() + "): ");
+        System.out.print("Novo CPF (" + pacienteExistente.getCpfMascarado() + "): ");
         String cpf = scanner.nextLine();
         if (cpf.isBlank()) cpf = pacienteExistente.getCpf();
 
@@ -136,6 +137,7 @@ public class PacienteView {
             dt_nascimento = LocalDate.parse(entrada, fmt);             // converte o que foi digitado
         }
 
+        int id = pacienteExistente.getId();
         boolean sucesso = pacienteController.atualizarPaciente(id, nome, cpf, dt_nascimento);
         if (sucesso) {
             System.out.println("✓ Paciente atualizado com sucesso!");
@@ -147,10 +149,10 @@ public class PacienteView {
     public void excluir() throws Exception{
 
         System.out.println("\n--- Excluir Paciente ---");
-        System.out.print("Informe o ID do Paciente a excluir: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Informe o CPF do Paciente a excluir: ");
+        String cpf = scanner.nextLine().trim();
 
-        boolean sucesso = pacienteController.deletarPaciente(id);
+        boolean sucesso = pacienteController.deletarPaciente(cpf);
         if (sucesso) {
             System.out.println("✓ Paciente excluído com sucesso!");
         } else {

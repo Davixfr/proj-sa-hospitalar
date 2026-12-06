@@ -73,6 +73,26 @@ public class PacienteDAO {
             return null;
         }
 
+    public Paciente buscarPorCPF(String cpf) throws SQLException{
+        String sql = "Select * from paciente where cpf = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+                stmt.setString(1, cpf);
+                try(ResultSet rs = stmt.executeQuery()){
+                    if (rs.next()) {
+                        return new Paciente(
+                            rs.getInt("id_paciente"),
+                            rs.getString("nome"),
+                            rs.getString("cpf"),
+                            rs.getDate("data_nascimento").toLocalDate()
+                        );
+                        }
+                    }
+                }
+            return null;
+        }
+
     // U - CRUD (Update)
     public boolean atualizarRegistro(Paciente paciente) throws SQLException{
         String sql = "UPDATE paciente set nome = ?, cpf = ?, data_nascimento = ? where id_paciente = ?";
@@ -90,11 +110,11 @@ public class PacienteDAO {
     }
 
     // D - CRUD (Delete)
-    public boolean excluir(int id) throws SQLException{
-        String sql = "DELETE FROM paciente where id_paciente = ?";
+    public boolean excluir(String cpf) throws SQLException{
+        String sql = "DELETE FROM paciente where cpf = ?";
         try(Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)){
-                stmt.setInt(1, id);
+                stmt.setString(1, cpf);
                 return stmt.executeUpdate()> 0;
         } 
     }      

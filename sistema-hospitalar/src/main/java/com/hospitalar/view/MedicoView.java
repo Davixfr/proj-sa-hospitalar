@@ -56,7 +56,7 @@ public class MedicoView {
         String nome = scanner.nextLine();
 
         System.out.print("CRM: ");
-        String crm = scanner.nextLine();
+        String crm = scanner.nextLine().trim();
 
         System.out.print("ESPECIALIDADE: ");
         String especialidade = scanner.nextLine();
@@ -79,13 +79,13 @@ public class MedicoView {
 
     public void buscarMedico() throws Exception{
         System.out.println("\n--- Busca de Médico ---");
-        System.out.print("Informe o ID do Médico a buscar: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Informe o CRM do Médico a buscar: ");
+        String crm = scanner.nextLine().trim();
 
-        Medico medico = medicoController.buscarMedico(id);
+        Medico medico = medicoController.buscarMedico(crm);
 
         if (medico == null) {
-            System.out.println("Médico não encontrado com o ID informado.");
+            System.out.println("Médico não encontrado com o CRM informado.");
             return;
         }
 
@@ -95,12 +95,12 @@ public class MedicoView {
     public void atualizar() throws Exception{
 
         System.out.println("\n--- Atualizar Médico ---");
-        System.out.print("Informe o ID do médico a atualizar: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Informe o CRM do médico a atualizar: ");
+        String crmAtual = scanner.nextLine().trim();
 
-        Medico medicoExistente = medicoController.buscarMedico(id);
+        Medico medicoExistente = medicoController.buscarMedico(crmAtual);
         if (medicoExistente == null) {
-            System.out.println("Médico não encontrado com o ID informado.");
+            System.out.println("Médico não encontrado com o CRM informado.");
             return;
         }
 
@@ -109,13 +109,14 @@ public class MedicoView {
         if (nome.isBlank()) nome = medicoExistente.getNome();
 
         System.out.print("Novo CRM (" + medicoExistente.getCrm() + "): ");
-        String crm = scanner.nextLine();
+        String crm = scanner.nextLine().trim();
         if (crm.isBlank()) crm = medicoExistente.getCrm();
 
         System.out.print("Nova ESPECIALIDADE (" + medicoExistente.getEspecialidade() + "): ");
         String especialidade = scanner.nextLine();
         if (especialidade.isBlank()) especialidade = medicoExistente.getEspecialidade();
 
+        int id = medicoExistente.getId();
         boolean sucesso = medicoController.atualizarMedico(id, nome, crm, especialidade);
         if (sucesso) {
             System.out.println("✓ Médico atualizado com sucesso!");
@@ -127,10 +128,10 @@ public class MedicoView {
     public void excluir() throws Exception{
 
         System.out.println("\n--- Excluir Médico ---");
-        System.out.print("Informe o ID do Médico a excluir: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        System.out.print("Informe o CRM do Médico a excluir: ");
+        String crm = scanner.nextLine().trim();
 
-        boolean sucesso = medicoController.deletarMedico(id);
+        boolean sucesso = medicoController.deletarMedico(crm);
         if (sucesso) {
             System.out.println("✓ Médico excluído com sucesso!");
         } else {
