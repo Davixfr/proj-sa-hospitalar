@@ -79,9 +79,8 @@ public class InternacaoView {
         System.out.print("CRM do Médico: ");
         String crmMedico = scanner.nextLine().trim();
 
-        leitoController.listarLeitos().stream()
-            .filter(l -> !l.isOcupado())
-            .forEach(l -> System.out.println(l.getNumeroQuarto() + " - " + l.getTipo()));
+        leitoController.listarLeitosDisponiveis()
+            .forEach(System.out::println);
         System.out.print("Número do Leito: ");
         String numeroLeito = scanner.nextLine().trim();
 

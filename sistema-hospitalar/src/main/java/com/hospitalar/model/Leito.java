@@ -67,7 +67,8 @@ public class Leito {
 
     @Override
     public String toString() {
-    return numeroQuarto + " - " + tipo + " - " + (ocupado ? "Ocupado" : "Livre");
+        String status = ocupado ? "\u001B[31mOcupado\u001B[0m" : "\u001B[32mLivre\u001B[0m";
+        return numeroQuarto + " - " + tipo + " - " + status;
     }
 
     
